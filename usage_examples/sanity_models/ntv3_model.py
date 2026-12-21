@@ -29,6 +29,8 @@ Supported ``model_name`` shortcuts:
 from __future__ import annotations
 
 import logging
+import os
+from pathlib import Path
 from typing import Any, List, Optional, Tuple, Union
 
 import numpy as np
@@ -45,6 +47,8 @@ NTV3_SEQ_MULTIPLE = 128
 def resolve_hf_model_id(model_name: Optional[str]) -> str:
     if model_name is None:
         model_name = "NTv3_8M_pre"
+    if os.path.isdir(model_name):  # local checkpoint directory (config.json + model.safetensors), see _build_local
+        return os.path.abspath(model_name)
     if model_name == "NTv3_8M_pre":
         return "InstaDeepAI/NTv3_8M_pre"
     if model_name == "NTv3_100M_pre":
@@ -57,12 +61,44 @@ def resolve_hf_model_id(model_name: Optional[str]) -> str:
     )
 
 
+def _build_local(model_dir: str, pretrained: bool):
+    """Public NTv3 checkpoint from a local directory, using the pinned modeling code (``$NTV3_CODE``, no network)."""
+    import json
+    import sys
+
+    code = os.environ.get("NTV3_CODE")
+    if not code:
+        raise RuntimeError("set NTV3_CODE to the directory holding the pinned configuration/modeling/tokenization_ntv3 files")
+    if code not in sys.path:
+        sys.path.insert(0, code)
+    import configuration_ntv3_pretrained as cfg_mod
+    import modeling_ntv3_pretrained as mod
+    import tokenization_ntv3 as tok_mod
+
+    d = json.loads((Path(model_dir) / "config.json").read_text())
+    for k in ("auto_map", "_name_or_path", "architectures", "transformers_version", "torch_dtype", "model_type"):
+        d.pop(k, None)
+    model = mod.NTv3PreTrained(cfg_mod.Ntv3PreTrainedConfig(**d))
+    if pretrained:
+        from safetensors.torch import load_file
+
+        sd = {k: v for k, v in load_file(str(Path(model_dir) / "model.safetensors")).items()
+              if not k.endswith(("cos_cached", "sin_cached"))}  # rotary tables are built lazily
+        missing, unexpected = model.load_state_dict(sd, strict=False)
+        missing = [k for k in missing if not k.endswith(("cos_cached", "sin_cached"))]
+        if missing or unexpected:
+            raise RuntimeError(f"state-dict mismatch: missing={missing[:5]} unexpected={list(unexpected)[:5]}")
+    return tok_mod.NTv3Tokenizer.from_pretrained(model_dir), model
+
+
 def build_ntv3_mlm(
     model_name: str,
     *,
     pretrained: bool = True,
     local_files_only: bool = False,
 ) -> Tuple[AutoTokenizer, AutoModelForMaskedLM]:
+    if os.path.isdir(model_name):
+        return _build_local(model_name, pretrained)
     hf_kwargs = {"trust_remote_code": True, "local_files_only": local_files_only}
     tokenizer = AutoTokenizer.from_pretrained(model_name, **hf_kwargs)
     hf_config = AutoConfig.from_pretrained(model_name, **hf_kwargs)

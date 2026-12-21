@@ -14,6 +14,8 @@
 # limitations under the License.
 
 # This module does not embed third-party data download URLs.
+import logging
+
 import numpy as np
 
 from .base_metric import BaseMetric
@@ -46,6 +48,8 @@ class RegressionR2(BaseMetric):
         """Store predictions and targets for R^2 calculation."""
         preds = np.asarray(preds, dtype=np.float64)
         targets = np.asarray(targets, dtype=np.float64)
+        if np.any(np.isfinite(targets) & ~np.isfinite(preds)):
+            raise ValueError("Model produced non-finite regression predictions for measured targets")
         # Collapse leading dimensions to rows, keeping outputs as columns.
         num_outputs = preds.shape[-1]
         self._pred_list.append(preds.reshape(-1, num_outputs))
@@ -54,6 +58,8 @@ class RegressionR2(BaseMetric):
     @staticmethod
     def _r2(y_true: np.ndarray, y_pred: np.ndarray) -> float:
         """Return R^2 for one output, or NaN when the targets are constant."""
+        if y_true.size == 0:
+            return np.nan
         ss_tot = float(((y_true - y_true.mean()) ** 2).sum())
         if ss_tot <= 0:
             return np.nan
@@ -71,8 +77,11 @@ class RegressionR2(BaseMetric):
 
         scores = []
         for track in range(preds.shape[1]):
-            r2 = self._r2(targets[:, track], preds[:, track])
-            if not np.isnan(r2):
+            valid = np.isfinite(targets[:, track])  # unmeasured (NaN) targets are ignored
+            r2 = self._r2(targets[valid, track], preds[valid, track])
+            if np.isnan(r2):
+                logging.warning("%s: output %d skipped (constant or fewer than 2 measured targets)", self.name, track)
+            else:
                 scores.append(r2)
 
         return float(np.mean(scores)) if scores else None

@@ -66,22 +66,28 @@ from gfmbench_api.tasks.concrete.variant_benchmarks_expression_task import Varia
 from gfmbench_api.tasks.concrete.variant_benchmarks_meqtl_task import VariantBenchmarksMEQTLTask
 from gfmbench_api.tasks.concrete.variant_benchmarks_non_coding_task import VariantBenchmarksNonCodingTask
 from gfmbench_api.tasks.concrete.variant_benchmarks_sqtl_task import VariantBenchmarksSQTLTask
+from gfmbench_api.tasks.concrete.c1_ctcf_loops_task import C1CtcfLoopsTask
+from gfmbench_api.tasks.concrete.c5_splice_orientation_task import C5SpliceOrientationTask
+from gfmbench_api.tasks.concrete.c6_rloop_strand_task import C6RLoopStrandTask
+from gfmbench_api.tasks.concrete.deephf_task import DeepHFTask
+from gfmbench_api.tasks.concrete.lindel_task import LindelTask
 from usage_examples.trainers import GFMFinetuner
 from gfmbench_api.tasks.concrete.brca1_task import BRCA1Task
 from gfmbench_api.tasks.concrete.clinvar_vepeval_task import VepevalClinvarTask
 from gfmbench_api.tasks.concrete.clinvar_indel_task import IndelClinvarTask
 from gfmbench_api.tasks.concrete.loleve_causal_eqtl_task import LoleveCausalEqtlTask
+from gfmbench_api.tasks.concrete.unsupervised_registry import make_unsupervised
 
 TASK_REGISTRY: dict[str, type] = {
     "vepeval_clinvar":                    VepevalClinvarTask,
     "brca1":                              BRCA1Task,
     "clinvar_indel":                      IndelClinvarTask,
     "loleve_causal_eqtl":                LoleveCausalEqtlTask,
-#    "lrb_variant_effect_causal_eqtl":    LRBCausalEqtlTask,
-#    "lrb_variant_effect_pathogenic_omim": LrbVariantEffectPathogenicOmimTask,
-#    "lrb_regulatory_element_enhancer":   LRBEnhancerTask,
-#    "lrb_chromatin_features_histone_marks": LRBHistoneMarksTask,
-#    "lrb_cage_prediction":               LRBCagePredictionTask,
+    "lrb_variant_effect_causal_eqtl":    LRBCausalEqtlTask,
+    "lrb_variant_effect_pathogenic_omim": LrbVariantEffectPathogenicOmimTask,
+    "lrb_regulatory_element_enhancer":   LRBEnhancerTask,
+    "lrb_chromatin_features_histone_marks": LRBHistoneMarksTask,
+    "lrb_cage_prediction":               LRBCagePredictionTask,
     "bend_variant_effects_disease":       BendVEPDisease,
     "bend_variant_effects_expression":    BendVEPExpression,
     "gue_promoter_all":                   GuePromoterAllTask,
@@ -96,7 +102,28 @@ TASK_REGISTRY: dict[str, type] = {
     "var_bench_common_vs_rare":           VariantBenchmarksCommonVsRareTask,
     "var_bench_meqtl":                    VariantBenchmarksMEQTLTask,
     "var_bench_sqtl":                     VariantBenchmarksSQTLTask,
+    "c5_splice_orientation":              C5SpliceOrientationTask,
+    "c6_rloop_strand":                    C6RLoopStrandTask,
+    "c1_ctcf_loops":                      C1CtcfLoopsTask,
+    "deephf":                             DeepHFTask,
+    "lindel":                             LindelTask,
 }
+
+# Label-free flavors of the supervised tasks (variant pairs: zero-shot scores; windows: clustering and
+# related structure scores; C5/C6: reverse-complement shift; C1: window-pair similarity). They are not
+# run by default: pass --unsupervised, or name them (e.g. --tasks gue_promoter_all_unsup).
+UNSUPERVISED_SOURCE_TASKS = (
+    "lrb_variant_effect_causal_eqtl", "lrb_regulatory_element_enhancer", "lrb_chromatin_features_histone_marks",
+    "gue_promoter_all", "gue_splice_site", "gue_transcription_factor",
+    "var_bench_coding_pathogenicity", "var_bench_non_coding_pathogenicity", "var_bench_expression",
+    "var_bench_common_vs_rare", "var_bench_meqtl", "var_bench_sqtl",
+    "c5_splice_orientation", "c6_rloop_strand", "c1_ctcf_loops",
+)
+UNSUPERVISED_TASK_REGISTRY: dict[str, type] = {
+    f"{name}_unsup": make_unsupervised(TASK_REGISTRY[name]) for name in UNSUPERVISED_SOURCE_TASKS
+}
+# Every task that can be named on the command line
+RUNNABLE_TASKS: dict[str, type] = {**TASK_REGISTRY, **UNSUPERVISED_TASK_REGISTRY}
 
 # Model metadata only — adapter modules are imported lazily via get_model_class().
 MODEL_REGISTRY = {
@@ -104,6 +131,50 @@ MODEL_REGISTRY = {
         "module": "usage_examples.sanity_models.dna_bert2_model",
         "class": "DNABERT2Model",
         "max_length": 2500,
+    },
+    "DNABERT2_117M": {
+        # Any 117M checkpoint from a local directory (--model_path): a HF directory (original DNABERT-2-117M,
+        # BPE models) or a tokenizer-arm bundle (Hamiltonian / comparison / single-nucleotide). Mean pooling by
+        # default (--pooling cls for the CLS token). max_length is the 512-token training context.
+        "module": "usage_examples.sanity_models.dnabert2_bundle_model",
+        "class": "DNABERT2LocalModel",
+        "max_length": 512,
+    },
+    "CADUCEUS_PH": {
+        # E-044 Caduceus-Ph run directory (--model_path RUN_DIR; arm and tokenizer read from its run_config.json).
+        # CLS pooling by default (--pooling mean for the mean of the content tokens); bp cap as DNABERT2_117M.
+        "module": "usage_examples.sanity_models.caduceus_local_model",
+        "class": "CaduceusLocalModel",
+        "max_length": 512,
+    },
+    "CADUCEUS_PH_8K": {
+        # Same as CADUCEUS_PH with the 8,192 bp window used for Caduceus in the VANDAM evaluation
+        # (tasks keep their own shorter native windows: min(task default, 8192)).
+        "module": "usage_examples.sanity_models.caduceus_local_model",
+        "class": "CaduceusLocalModel",
+        "max_length": 8192,
+    },
+    "CADUCEUS_PS_8K": {
+        # E-078 / E-082 Caduceus-Ps run directory (rcps=True, complement map from run_config.json), 8,192 bp window.
+        "module": "usage_examples.sanity_models.caduceus_ps_local_model",
+        "class": "CaduceusPsLocalModel",
+        "max_length": 8192,
+    },
+    "NTV3_ARM": {
+        # E-065 NTv3-8M run directory with one tokenizer arm (--model_path RUN_DIR; arm from its run_config.json).
+        # Mean pooling over the DNA content tokens by default (--pooling basemean also available). 8,192 bp cap like
+        # NTv3_8M (tasks keep their own shorter native windows).
+        "module": "usage_examples.sanity_models.ntv3_local_model",
+        "class": "NTv3LocalModel",
+        "max_length": 8192,
+    },
+    "NTv3_8M_LOCAL": {
+        # The public NTv3_8M_pre checkpoint from a local directory (--model_path DIR with config.json and
+        # model.safetensors), pinned modeling code from $NTV3_CODE; identical to NTv3_8M otherwise (the E-065 NUC arm).
+        "module": "usage_examples.sanity_models.ntv3_model",
+        "class": "NucleotideTransformerV3Model",
+        "max_length": 8192,
+        "model_kwargs": {"use_autocast": False},
     },
     "DNABERT": {
         "module": "usage_examples.sanity_models.dna_bert_model",
@@ -214,6 +285,13 @@ def parse_args(argv=None):
         help="Checkpoint to load (set to None to use default HuggingFace weights)"
     )
     parser.add_argument(
+        "--model_path",
+        type=str,
+        default=None,
+        help="Local model directory: a Hugging Face directory for DNABERT2 (instead of the hub model), "
+             "or a HF/bundle directory for DNABERT2_117M.",
+    )
+    parser.add_argument(
         "--tokenizer_path",
         type=str,
         default=None,
@@ -224,9 +302,10 @@ def parse_args(argv=None):
         "--pooling",
         type=str,
         default=None,
-        choices=["mean", "cls"],
-        help="Sequence embedding for DNABERT2Small_* models: mean of the content tokens (default) "
-             "or the CLS token."
+        choices=["mean", "cls", "basemean"],
+        help="Sequence embedding for DNABERT2Small_* and DNABERT2_117M models: mean of the content tokens "
+             "(default) or the CLS token. DNABERT2 (original wrapper) defaults to cls. CADUCEUS_PH also has "
+             "basemean: token mean weighted by bases per token (its default)."
     )
     parser.add_argument(
         "--linear_prob",
@@ -246,6 +325,13 @@ def parse_args(argv=None):
         type=int,
         default=3,
         help="Number of epochs to fine-tune for supervised tasks (default: 3)"
+    )
+    parser.add_argument(
+        "--task_epochs",
+        nargs="*",
+        default=[],
+        metavar="TASK=N",
+        help="Per-task fine-tuning epochs overriding --epochs, e.g. --task_epochs lindel=100.",
     )
     parser.add_argument(
         "--seed",
@@ -332,6 +418,12 @@ def parse_args(argv=None):
         help="Do not overlap next-batch tokenization with GPU inference (for A/B timing).",
     )
     parser.add_argument(
+        "--unsupervised",
+        action="store_true",
+        help="Also run the unsupervised (label-free) flavors of the supervised tasks, named "
+             "<task>_unsup. They are also selected when named in --tasks / --include_tasks.",
+    )
+    parser.add_argument(
         "--include_tasks",
         nargs="*",
         default=None,
@@ -350,11 +442,17 @@ def parse_args(argv=None):
     return parser.parse_args(argv)
 
 
-def select_task_names(include_tasks, exclude_tasks, shard):
-    """Registry task names to run, after include/exclude filtering and sharding."""
-    names = list(TASK_REGISTRY)
+def select_task_names(include_tasks, exclude_tasks, shard, with_unsupervised=False):
+    """Registry task names to run, after include/exclude filtering and sharding.
+
+    Unsupervised flavors are part of the pool only with ``with_unsupervised`` or when named in
+    ``include_tasks``; the default pool is TASK_REGISTRY.
+    """
+    named = set(include_tasks or ())
+    names = list(RUNNABLE_TASKS if with_unsupervised else TASK_REGISTRY)
+    names += [n for n in UNSUPERVISED_TASK_REGISTRY if n in named and n not in names]
     if include_tasks is not None:
-        unknown = [n for n in include_tasks if n not in TASK_REGISTRY]
+        unknown = [n for n in include_tasks if n not in RUNNABLE_TASKS]
         if unknown:
             raise ValueError(f"Unknown task(s) in --include_tasks: {unknown}")
         names = [n for n in names if n in include_tasks]
@@ -437,7 +535,7 @@ def main(argv=None):
 
     if args.shard_world > 1 and not (args.shard_dir and args.shard_run_id):
         raise ValueError("--shard_world > 1 requires --shard_dir and --shard_run_id.")
-    unknown_tasks = set(args.tasks or []) - set(TASK_REGISTRY)
+    unknown_tasks = set(args.tasks or []) - set(RUNNABLE_TASKS)
     if unknown_tasks:
         raise ValueError(f"Unknown task name(s): {sorted(unknown_tasks)}")
 
@@ -457,10 +555,30 @@ def main(argv=None):
         if MODEL_REGISTRY[args.model]["class"] != "DNABERT2SmallModel":
             raise ValueError("--tokenizer_path is only supported for DNABERT2Small_* models")
         model_init_kwargs["tokenizer_path"] = args.tokenizer_path
+    if args.model_path:
+        if MODEL_REGISTRY[args.model]["class"] == "DNABERT2Model":
+            model_init_kwargs["model_name"] = args.model_path
+        elif MODEL_REGISTRY[args.model]["class"] in ("DNABERT2LocalModel", "CaduceusLocalModel", "CaduceusPsLocalModel", "NTv3LocalModel"):
+            model_init_kwargs["model_path"] = args.model_path
+        elif args.model == "NTv3_8M_LOCAL":
+            model_init_kwargs["model_name"] = args.model_path
+        else:
+            raise ValueError("--model_path is only supported for DNABERT2, DNABERT2_117M, CADUCEUS_PH, NTV3_ARM and NTv3_8M_LOCAL")
     if args.pooling:
-        if MODEL_REGISTRY[args.model]["class"] != "DNABERT2SmallModel":
-            raise ValueError("--pooling is only supported for DNABERT2Small_* models")
+        if MODEL_REGISTRY[args.model]["class"] not in ("DNABERT2SmallModel", "DNABERT2LocalModel", "CaduceusLocalModel", "CaduceusPsLocalModel", "NTv3LocalModel", "DNABERT2Model"):
+            raise ValueError("--pooling is only supported for DNABERT2, DNABERT2_117M and DNABERT2Small_* models")
+        if args.pooling == "basemean" and MODEL_REGISTRY[args.model]["class"] not in ("CaduceusLocalModel", "NTv3LocalModel"):
+            raise ValueError("--pooling basemean is only supported for CADUCEUS_PH and NTV3_ARM")
         model_init_kwargs["pooling"] = args.pooling
+    if args.checkpoint_path and MODEL_REGISTRY[args.model]["class"] in ("DNABERT2LocalModel", "CaduceusLocalModel", "NTv3LocalModel"):
+        raise ValueError("--checkpoint_path is not supported for DNABERT2_117M / CADUCEUS_PH; use --model_path")
+
+    task_epochs = {}
+    for item in args.task_epochs:
+        name, sep, count = item.partition("=")
+        if not sep or name not in RUNNABLE_TASKS or not count.isdigit() or int(count) < 1:
+            raise ValueError(f"--task_epochs expects TASK=N with a registered task and N >= 1, got {item!r}")
+        task_epochs[name] = int(count)
 
     logging.info(f"Model: {args.model}, Max sequence length: {max_length}")
     
@@ -518,11 +636,12 @@ def main(argv=None):
 
     # Tasks are instantiated lazily (one at a time, in the loop below) so only one dataset is
     # held in RAM at a time, and a shard only builds the datasets of its own tasks.
-    task_names = select_task_names(args.include_tasks, args.exclude_tasks, args.shard)
+    with_unsupervised = args.unsupervised or any(n in UNSUPERVISED_TASK_REGISTRY for n in (args.tasks or ()))
+    task_names = select_task_names(args.include_tasks, args.exclude_tasks, args.shard, with_unsupervised)
     if args.tasks is not None:
         task_names = [n for n in task_names if n in args.tasks]
     if args.shard_world > 1:
-        not_shardable = [n for n in task_names if not issubclass(TASK_REGISTRY[n], BaseGFMZeroShotTask)]
+        not_shardable = [n for n in task_names if not issubclass(RUNNABLE_TASKS[n], BaseGFMZeroShotTask)]
         if not_shardable:
             raise ValueError(
                 f"Task(s) {not_shardable} are not zero-shot tasks and cannot be sharded; "
@@ -530,7 +649,7 @@ def main(argv=None):
             )
     # Zero-shot tasks first (stable sort keeps registry order within each group) so the
     # shared model is built once instead of being rebuilt after every fine-tuning task.
-    task_names.sort(key=lambda n: not issubclass(TASK_REGISTRY[n], BaseGFMZeroShotTask))
+    task_names.sort(key=lambda n: not issubclass(RUNNABLE_TASKS[n], BaseGFMZeroShotTask))
 
     # Training parameters for fine-tuning tasks
     training_params = {
@@ -564,7 +683,7 @@ def main(argv=None):
         # Seed before dataset construction so a task's data does not depend on which
         # tasks ran before it (needed for sharded runs to match a serial run).
         set_seed(seed)
-        task = TASK_REGISTRY[registry_name](
+        task = RUNNABLE_TASKS[registry_name](
             root_data_dir_path=root_data_dir_path, task_config=task_config
         )
         task_name = task.get_task_name()
@@ -630,7 +749,7 @@ def main(argv=None):
                 train_loader=train_loader,
                 hidden_dim=hidden_dim,
                 num_outputs=num_outputs,
-                num_epochs=training_params["num_epochs"],
+                num_epochs=task_epochs.get(registry_name, training_params["num_epochs"]),
                 lr=training_params["lr"],
                 optimizer_name=training_params["optimizer"],
                 weight_decay=training_params["weight_decay"],

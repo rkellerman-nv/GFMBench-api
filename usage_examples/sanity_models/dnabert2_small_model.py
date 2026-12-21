@@ -41,8 +41,9 @@ from gfmbench_api.utils.token_diff import (
     padded_token_ids,
     tokens_covering_bases,
 )
-from ham_dna_tokenizer.dnabert2_model import DNABERT2SmallConfig, DNABERT2SmallForMaskedLM
-from ham_dna_tokenizer.mlm_training import load_sequence_encoder
+
+# ham_dna_tokenizer is imported lazily (in __init__ / _load_tokenizer): subclasses such as the 117M bundle
+# adapter must be importable without it, because a bundle loads its own pinned copy of that package.
 
 _CLS_ID = 1
 _SEP_ID = 2
@@ -164,6 +165,9 @@ class DNABERT2SmallModel(nn.Module):
                 weights are always randomly initialized here and loaded via load_checkpoint
         """
         super().__init__()
+        from ham_dna_tokenizer.dnabert2_model import DNABERT2SmallConfig, DNABERT2SmallForMaskedLM
+        from ham_dna_tokenizer.mlm_training import load_sequence_encoder
+
         self.device = device
         if pooling not in ("mean", "cls"):
             raise ValueError(f"pooling must be 'mean' or 'cls', got {pooling!r}")
@@ -202,6 +206,8 @@ class DNABERT2SmallModel(nn.Module):
         tokenizer_path = Path(tokenizer_path)
         print(f"Loading DNABERT2-small ({self.tokenizer_kind}) tokenizer from: {tokenizer_path}")
         self.tokenizer_path = tokenizer_path
+        from ham_dna_tokenizer.mlm_training import load_sequence_encoder
+
         self.encode = load_sequence_encoder(self.tokenizer_kind, tokenizer_path)
         self._encode_cache.clear()
         self._encode_cache_chars = 0

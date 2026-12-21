@@ -14,6 +14,8 @@
 # limitations under the License.
 
 # This module does not embed third-party data download URLs.
+import logging
+
 import numpy as np
 
 from .base_metric import BaseMetric
@@ -42,6 +44,8 @@ class RegressionPearsonR(BaseMetric):
         """Store predictions and targets for Pearson r calculation."""
         preds = np.asarray(preds, dtype=np.float64)
         targets = np.asarray(targets, dtype=np.float64)
+        if np.any(np.isfinite(targets) & ~np.isfinite(preds)):
+            raise ValueError("Model produced non-finite regression predictions for measured targets")
         # Collapse leading dimensions to rows, keeping outputs as columns.
         num_outputs = preds.shape[-1]
         self._pred_list.append(preds.reshape(-1, num_outputs))
@@ -50,6 +54,8 @@ class RegressionPearsonR(BaseMetric):
     @staticmethod
     def _pearson(x: np.ndarray, y: np.ndarray) -> float:
         """Return Pearson r for one output, or NaN when either input is constant."""
+        if x.size == 0:
+            return np.nan
         x = x - x.mean()
         y = y - y.mean()
         denom = np.sqrt((x * x).sum() * (y * y).sum())
@@ -68,8 +74,11 @@ class RegressionPearsonR(BaseMetric):
 
         scores = []
         for track in range(preds.shape[1]):
-            r = self._pearson(preds[:, track], targets[:, track])
-            if not np.isnan(r):
+            valid = np.isfinite(targets[:, track])  # unmeasured (NaN) targets are ignored
+            r = self._pearson(preds[valid, track], targets[valid, track])
+            if np.isnan(r):
+                logging.warning("%s: output %d skipped (constant or fewer than 2 measured targets)", self.name, track)
+            else:
                 scores.append(r)
 
         return float(np.mean(scores)) if scores else None

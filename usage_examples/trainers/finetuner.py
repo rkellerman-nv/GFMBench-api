@@ -219,7 +219,11 @@ class GFMFinetuner:
         if self.num_bins > 1:
             valid_counts = get_valid_token_counts(self.model, list(sequences), preds.shape[1])
             preds = pool_tokens_to_bins(preds, valid_counts, self.num_bins)
-        return criterion(preds, labels)
+        # Unmeasured targets (NaN, e.g. DeepHF) are excluded from the loss
+        measured = torch.isfinite(labels)
+        if not measured.any():
+            return preds.sum() * 0.0
+        return criterion(preds[measured], labels[measured])
 
     def fine_tune(self):
         """

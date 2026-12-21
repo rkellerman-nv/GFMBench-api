@@ -37,6 +37,7 @@ class DNABERT2Model(nn.Module):
         max_length=512,
         pretrained=True,
         use_flash_attention=False,
+        pooling="cls",
     ):
         """
         Args:
@@ -45,8 +46,13 @@ class DNABERT2Model(nn.Module):
             max_length: maximum sequence length for tokenization (default: 512)
             pretrained: if True (default), load pre-trained weights from HuggingFace
             use_flash_attention: if False (default), use eager attention for deterministic eval
+            pooling: sequence embedding: 'cls' (default, the CLS token state) or 'mean' of the content-token
+                states (excluding CLS, SEP and padding)
         """
         super().__init__()
+        if pooling not in ("mean", "cls"):
+            raise ValueError(f"pooling must be 'mean' or 'cls', got {pooling!r}")
+        self.pooling = pooling
         self.model_name = model_name
         self.device = device
         self.max_length = max_length
@@ -232,11 +238,20 @@ class DNABERT2Model(nn.Module):
             encoded = self._encode(self.tokenizer, sequences, self.max_length)
         return {key: val.to(self.device) for key, val in encoded.items()}
 
+    def _pool(self, hidden_states, encoded):
+        """Sequence embedding: the CLS state, or the mean of the content-token states."""
+        if self.pooling == "cls":
+            return hidden_states[:, self.cls_index, :]
+        ids = encoded["input_ids"]
+        tok = self.tokenizer
+        special = ids.eq(tok.cls_token_id) | ids.eq(tok.sep_token_id) | ids.eq(tok.pad_token_id)
+        weights = (~special).unsqueeze(-1).to(hidden_states.dtype)
+        return (hidden_states * weights).sum(1) / weights.sum(1).clamp_min(1.0)
+
     def _sequence_to_representative(self, sequences):
         encoded = self.tokenize(sequences)
         outputs = self.model.bert(**encoded)
-        sequence_embeddings = outputs[0]
-        return sequence_embeddings[:, self.cls_index, :]
+        return self._pool(outputs[0], encoded)
 
     def infer_sequence_to_sequence(self, sequences, conditional_input=None):
         encoded = self.tokenize(sequences)
@@ -245,7 +260,7 @@ class DNABERT2Model(nn.Module):
             outputs = self.model.bert(**encoded)
         hidden_states = outputs[0]
 
-        sequence_representative = hidden_states[:, self.cls_index, :]
+        sequence_representative = self._pool(hidden_states, encoded)
         hidden_states_seq = hidden_states[:, 1:-1, :]
 
         return (

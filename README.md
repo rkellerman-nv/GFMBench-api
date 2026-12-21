@@ -87,7 +87,7 @@ gfmbench_api_rep/
 
 ## Supported Benchmarks & Tasks
 
-GFMBench-API supports evaluation on **22 unique tasks**, grouped as:
+GFMBench-API supports evaluation on **27 unique tasks**, grouped as:
 
 ### Supervised Classification & Variant Prediction
 
@@ -105,6 +105,17 @@ GFMBench-API supports evaluation on **22 unique tasks**, grouped as:
 | LRBCausalEqtlTask                    | Binary classification of variants causally influencing gene expression with tissue context. |
 | LRBEnhancerTask                      | Binary classification of genomic bins overlapping annotated enhancer cis-regulatory elements. |
 | LRBHistoneMarksTask                  | Multi-label classification of genomic bins across 20 histone-mark tracks. |
+| C5SpliceOrientationTask              | Binary classification of gene strand from a 510 bp window centred on a splice motif (hg38). Data built locally (see below). |
+| C6RLoopStrandTask                    | Binary classification of the DRIPc R-loop strand for 510 bp peak windows (hg38). Data built locally. |
+| C1CtcfLoopsTask                      | Binary classification of whether a pair of CTCF motif windows forms a Hi-C loop (hg19; two-sequence input). Data built locally. |
+| DeepHFTask                           | Regression of SpCas9 guide indel rates (3 nuclease variants, 23-mers). Data built locally. |
+| LindelTask                           | Regression of Cas9 NHEJ repair-outcome fractions (4 targets, 60 bp windows). Data built locally. |
+
+The five S-015 tasks (C5, C6, C1, DeepHF, Lindel) have no public one-file download: build them with
+`gfmbench_data/s015_data_prep/run_all.sh` and place each resulting npz at
+`<root_data_dir>/<task_name>/<task_name>.npz` (e.g. `c5_splice_orientation/c5_splice_orientation.npz`).
+C5/C6/C1 are split by chromosome (test = chr8, chr9); DeepHF/Lindel use a group-wise 70/10/20 split (seed 0).
+NaN labels (DeepHF) are ignored by the regression metrics.
 
 ### Zero-Shot Variant Effect Prediction
 

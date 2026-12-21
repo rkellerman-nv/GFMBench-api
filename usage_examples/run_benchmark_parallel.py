@@ -76,6 +76,11 @@ TASK_WORKLOAD: Dict[str, Tuple[int, int, int, int, float]] = {
     "var_bench_common_vs_rare": (6092, 2, 193908, 2, 1.0),
     "var_bench_meqtl": (2887, 2, 73601, 2, 1.0),
     "var_bench_sqtl": (54500, 2, 1000741, 2, 1.0),
+    "c5_splice_orientation": (15626, 1, 184374, 1, 0.2),
+    "c6_rloop_strand": (5775, 1, 66302, 1, 0.2),
+    "c1_ctcf_loops": (740, 2, 7197, 2, 0.2),
+    "deephf": (12000, 1, 41900, 1, 0.01),
+    "lindel": (526, 1, 1842, 1, 0.02),
 }
 _DEFAULT_WORKLOAD = (50000, 2, 50000, 2, 1.0)
 
