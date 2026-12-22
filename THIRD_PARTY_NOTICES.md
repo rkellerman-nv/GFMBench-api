@@ -96,6 +96,11 @@ The following components support example model adapters but are not installed by
 | variant-benchmark | https://huggingface.co/datasets/m42-health/variant-benchmark | CC-BY-NC-4.0 |
 | songlab/clinvar | https://huggingface.co/datasets/songlab/clinvar | MIT |
 | TraitGym | https://huggingface.co/datasets/songlab/TraitGym | MIT |
+| Genomic Benchmarks (code and data origin) | https://github.com/ML-Bioinfo-CEITEC/genomic_benchmarks | Apache-2.0 |
+| Genomic Benchmarks sequence mirrors (per dataset) | https://huggingface.co/datasets/katarinagresova/Genomic_Benchmarks_human_enhancers_cohn | No license declared on the dataset cards; upstream terms are Apache-2.0 |
+| Nucleotide Transformer downstream tasks (revised) | https://huggingface.co/datasets/InstaDeepAI/nucleotide_transformer_downstream_tasks_revised | No license declared by the dataset authors (InstaDeep); derived from ENCODE, SCREEN and annotation sources, so check their terms |
+| EvoLen cCRE and ATAC benchmark datasets | https://huggingface.co/datasets/EvoLenTokenizer/Screen-benchmarks and https://huggingface.co/datasets/EvoLenTokenizer/ATAC-benchmarks | No license declared on the dataset cards; derived from ENCODE and Zemke et al. 2023 supplementary tables |
+| EvoLen (dataset construction code and per-task fine-tuning manifest, `usage_examples/evolen_like/evolen_hparams.json`) | https://github.com/HN020719/EvoLen | MIT |
 
 ---
 

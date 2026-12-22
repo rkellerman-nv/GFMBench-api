@@ -1,0 +1,2254 @@
+{
+ "_source": "Per-task fine-tuning settings from assets/evolen_unified_manifest.csv of https://github.com/HN020719/EvoLen (MIT), EvoLen arXiv:2604.08698. Keys: '<model>-<scale>' -> '<benchmark>/<task>'.",
+ "_note": "checkpoint selection in the original runs: best dev macro-F1 (metric_for_best_model=eval_f1); seed 42; linear schedule; AdamW (HF defaults).",
+ "sets": {
+  "base-100k": {
+   "GBM/demo_coding_vs_intergenomic_seqs": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/demo_human_or_worm": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/drosophila_enhancers_stark": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.15,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/dummy_mouse_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_enhancers_cohn": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 1,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.05,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_ensembl_regulatory": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 250,
+    "seed": 42
+   },
+   "GBM/human_nontata_promoters": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_ocr_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GUE/EMP/H3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K14ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 1,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K79me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/mouse/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.15,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.04,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.04,
+    "epochs": 2,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 11,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/splice/reconstructed": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "GUE/tf/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.02,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 2,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "NT/H2AFZ": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 2,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 2,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H4K20me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 2,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/enhancers": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/enhancers_types": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 1,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/promoter_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_no_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 2,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/splice_sites_acceptors": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_donors": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "multi-ATAC/human_mouse_superclass_allchr": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 200,
+    "seed": 42
+   },
+   "multi-SCREEN/allchr_csv": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 200,
+    "seed": 42
+   }
+  },
+  "base-200k": {
+   "GBM/demo_coding_vs_intergenomic_seqs": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/demo_human_or_worm": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/drosophila_enhancers_stark": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/dummy_mouse_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.15,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_enhancers_cohn": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_ensembl_regulatory": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 250,
+    "seed": 42
+   },
+   "GBM/human_nontata_promoters": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_ocr_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GUE/EMP/H3": {
+    "lr": 5e-05,
+    "weight_decay": 0.25,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K14ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.07,
+    "epochs": 9,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 16,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 20,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me3": {
+    "lr": 1e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 14,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K79me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/mouse/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 11,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.02,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/3": {
+    "lr": 4e-05,
+    "weight_decay": 0.1,
+    "warmup_ratio": 0.06,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.02,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.04,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.02,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.04,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/splice/reconstructed": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.02,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "GUE/tf/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "NT/H2AFZ": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H4K20me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/enhancers": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/enhancers_types": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/promoter_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_no_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/splice_sites_acceptors": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_donors": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "multi-ATAC/human_mouse_superclass_allchr": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.05,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 200,
+    "seed": 42
+   },
+   "multi-SCREEN/allchr_csv": {
+    "lr": 2.5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   }
+  },
+  "evolen-100k": {
+   "GBM/demo_coding_vs_intergenomic_seqs": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/demo_human_or_worm": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/drosophila_enhancers_stark": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.15,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/dummy_mouse_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_enhancers_cohn": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.05,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_ensembl_regulatory": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 250,
+    "seed": 42
+   },
+   "GBM/human_nontata_promoters": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_ocr_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GUE/EMP/H3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K14ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K79me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": false,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/mouse/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.15,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.15,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.04,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.04,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/splice/reconstructed": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "GUE/tf/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.02,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "NT/H2AFZ": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H4K20me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/enhancers": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/enhancers_types": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/promoter_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_no_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/splice_sites_acceptors": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_donors": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "multi-ATAC/human_mouse_superclass_allchr": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 200,
+    "seed": 42
+   },
+   "multi-SCREEN/allchr_csv": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 200,
+    "seed": 42
+   }
+  },
+  "evolen-200k": {
+   "GBM/demo_coding_vs_intergenomic_seqs": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/demo_human_or_worm": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/drosophila_enhancers_stark": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/dummy_mouse_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.15,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_enhancers_cohn": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_enhancers_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   },
+   "GBM/human_ensembl_regulatory": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 250,
+    "seed": 42
+   },
+   "GBM/human_nontata_promoters": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GBM/human_ocr_ensembl": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "GUE/EMP/H3": {
+    "lr": 5e-05,
+    "weight_decay": 0.25,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K14ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.07,
+    "epochs": 9,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 16,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 20,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K4me3": {
+    "lr": 1e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.03,
+    "epochs": 14,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K79me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/EMP/H4ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 128,
+    "seed": 42
+   },
+   "GUE/mouse/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 11,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.02,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/3": {
+    "lr": 4e-05,
+    "weight_decay": 0.1,
+    "warmup_ratio": 0.06,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/mouse/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.02,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.04,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_300_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 70,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.02,
+    "epochs": 4,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_notata": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.04,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/prom/prom_core_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 20,
+    "seed": 42
+   },
+   "GUE/splice/reconstructed": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.02,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "GUE/tf/0": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/1": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/2": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "GUE/tf/4": {
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 30,
+    "seed": 42
+   },
+   "NT/H2AFZ": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K27me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K36me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me2": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K4me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9ac": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H3K9me3": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/H4K20me1": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 220,
+    "seed": 42
+   },
+   "NT/enhancers": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/enhancers_types": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.03,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 100,
+    "seed": 42
+   },
+   "NT/promoter_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_no_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.03,
+    "warmup_ratio": 0.1,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/promoter_tata": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 12,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 80,
+    "seed": 42
+   },
+   "NT/splice_sites_acceptors": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 10,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_all": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "epochs": 8,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "NT/splice_sites_donors": {
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "epochs": 6,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 140,
+    "seed": 42
+   },
+   "multi-ATAC/human_mouse_superclass_allchr": {
+    "lr": 3e-05,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.05,
+    "epochs": 5,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 200,
+    "seed": 42
+   },
+   "multi-SCREEN/allchr_csv": {
+    "lr": 2.5e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.01,
+    "epochs": 3,
+    "batch_size": 128,
+    "fp16": true,
+    "max_length_tokens": 512,
+    "seed": 42
+   }
+  }
+ }
+}

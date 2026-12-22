@@ -71,6 +71,13 @@ from gfmbench_api.tasks.concrete.c5_splice_orientation_task import C5SpliceOrien
 from gfmbench_api.tasks.concrete.c6_rloop_strand_task import C6RLoopStrandTask
 from gfmbench_api.tasks.concrete.deephf_task import DeepHFTask
 from gfmbench_api.tasks.concrete.lindel_task import LindelTask
+from gfmbench_api.tasks.concrete.gue_histone_task import GueHistoneH3Task, GueHistoneH3K14acTask, GueHistoneH3K36me3Task, GueHistoneH3K4me1Task, GueHistoneH3K4me2Task, GueHistoneH3K4me3Task, GueHistoneH3K79me3Task, GueHistoneH3K9acTask, GueHistoneH4Task, GueHistoneH4acTask
+from gfmbench_api.tasks.concrete.gue_mouse_task import GueMouseTask
+from gfmbench_api.tasks.concrete.gue_promoter_variants_task import GuePromoter300NotataTask, GuePromoter300TataTask, GuePromoterCoreAllTask, GuePromoterCoreNotataTask, GuePromoterCoreTataTask
+from gfmbench_api.tasks.concrete.genomic_benchmarks_tasks import GbDrosophilaEnhancersStarkTask, GbDummyMouseEnhancersEnsemblTask, GbHumanEnhancersCohnTask, GbHumanEnhancersEnsemblTask, GbHumanEnsemblRegulatoryTask, GbHumanNontataPromotersTask, GbHumanOcrEnsemblTask, GbDemoCodingVsIntergenomicSeqsTask, GbDemoHumanOrWormTask
+from gfmbench_api.tasks.concrete.nt_benchmark_tasks import NtHistoneH2AFZTask, NtHistoneH3K27acTask, NtHistoneH3K27me3Task, NtHistoneH3K36me3Task, NtHistoneH3K4me1Task, NtHistoneH3K4me2Task, NtHistoneH3K4me3Task, NtHistoneH3K9acTask, NtHistoneH3K9me3Task, NtHistoneH4K20me1Task, NtEnhancersTask, NtEnhancersTypesTask, NtPromoterAllTask, NtPromoterNoTataTask, NtPromoterTataTask, NtSpliceSitesAcceptorsTask, NtSpliceSitesDonorsTask, NtSpliceSitesAllTask
+from gfmbench_api.tasks.concrete.ccre_screen_task import CcreScreenTask
+from gfmbench_api.tasks.concrete.snatac_brain_cross_species_task import SnatacBrainCrossSpeciesTask
 from usage_examples.trainers import GFMFinetuner
 from gfmbench_api.tasks.concrete.brca1_task import BRCA1Task
 from gfmbench_api.tasks.concrete.clinvar_vepeval_task import VepevalClinvarTask
@@ -107,6 +114,51 @@ TASK_REGISTRY: dict[str, type] = {
     "c1_ctcf_loops":                      C1CtcfLoopsTask,
     "deephf":                             DeepHFTask,
     "lindel":                             LindelTask,
+    "gue_histone_h3": GueHistoneH3Task,
+    "gue_histone_h3k14ac": GueHistoneH3K14acTask,
+    "gue_histone_h3k36me3": GueHistoneH3K36me3Task,
+    "gue_histone_h3k4me1": GueHistoneH3K4me1Task,
+    "gue_histone_h3k4me2": GueHistoneH3K4me2Task,
+    "gue_histone_h3k4me3": GueHistoneH3K4me3Task,
+    "gue_histone_h3k79me3": GueHistoneH3K79me3Task,
+    "gue_histone_h3k9ac": GueHistoneH3K9acTask,
+    "gue_histone_h4": GueHistoneH4Task,
+    "gue_histone_h4ac": GueHistoneH4acTask,
+    "gue_mouse": GueMouseTask,
+    "gue_promoter_300_notata": GuePromoter300NotataTask,
+    "gue_promoter_300_tata": GuePromoter300TataTask,
+    "gue_promoter_core_all": GuePromoterCoreAllTask,
+    "gue_promoter_core_notata": GuePromoterCoreNotataTask,
+    "gue_promoter_core_tata": GuePromoterCoreTataTask,
+    "gb_drosophila_enhancers_stark": GbDrosophilaEnhancersStarkTask,
+    "gb_dummy_mouse_enhancers_ensembl": GbDummyMouseEnhancersEnsemblTask,
+    "gb_human_enhancers_cohn": GbHumanEnhancersCohnTask,
+    "gb_human_enhancers_ensembl": GbHumanEnhancersEnsemblTask,
+    "gb_human_ensembl_regulatory": GbHumanEnsemblRegulatoryTask,
+    "gb_human_nontata_promoters": GbHumanNontataPromotersTask,
+    "gb_human_ocr_ensembl": GbHumanOcrEnsemblTask,
+    "gb_demo_coding_vs_intergenomic_seqs": GbDemoCodingVsIntergenomicSeqsTask,
+    "gb_demo_human_or_worm": GbDemoHumanOrWormTask,
+    "nt_histone_h2afz": NtHistoneH2AFZTask,
+    "nt_histone_h3k27ac": NtHistoneH3K27acTask,
+    "nt_histone_h3k27me3": NtHistoneH3K27me3Task,
+    "nt_histone_h3k36me3": NtHistoneH3K36me3Task,
+    "nt_histone_h3k4me1": NtHistoneH3K4me1Task,
+    "nt_histone_h3k4me2": NtHistoneH3K4me2Task,
+    "nt_histone_h3k4me3": NtHistoneH3K4me3Task,
+    "nt_histone_h3k9ac": NtHistoneH3K9acTask,
+    "nt_histone_h3k9me3": NtHistoneH3K9me3Task,
+    "nt_histone_h4k20me1": NtHistoneH4K20me1Task,
+    "nt_enhancers": NtEnhancersTask,
+    "nt_enhancers_types": NtEnhancersTypesTask,
+    "nt_promoter_all": NtPromoterAllTask,
+    "nt_promoter_no_tata": NtPromoterNoTataTask,
+    "nt_promoter_tata": NtPromoterTataTask,
+    "nt_splice_sites_acceptors": NtSpliceSitesAcceptorsTask,
+    "nt_splice_sites_donors": NtSpliceSitesDonorsTask,
+    "nt_splice_sites_all": NtSpliceSitesAllTask,
+    "ccre_screen_classification": CcreScreenTask,
+    "snatac_brain_cross_species": SnatacBrainCrossSpeciesTask,
 }
 
 # Label-free flavors of the supervised tasks (variant pairs: zero-shot scores; windows: clustering and

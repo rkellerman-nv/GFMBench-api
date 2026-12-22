@@ -28,6 +28,16 @@ GUE (single-sequence classification):
 - gue_promoter_all_task: GuePromoterAllTask
 - gue_splice_site_task: GueSpliceSiteTask
 - gue_tf_all_task: GueTranscriptionFactorTask
+- gue_histone_task: GueHistone<Mark>Task x10 (one task per mark; tuple GUE_HISTONE_TASKS)
+- gue_mouse_task: GueMouseTask
+- gue_promoter_variants_task: GuePromoter300NotataTask, GuePromoter300TataTask,
+  GuePromoterCoreAllTask, GuePromoterCoreNotataTask, GuePromoterCoreTataTask
+
+Other supervised single-sequence classification suites:
+- genomic_benchmarks_tasks: 9 Genomic Benchmarks tasks (Gb*Task)
+- nt_benchmark_tasks: 18 Nucleotide Transformer downstream tasks (Nt*Task)
+- ccre_screen_task: CcreScreenTask
+- snatac_brain_cross_species_task: SnatacBrainCrossSpeciesTask
 
 BEND (zero-shot SNV):
 - bend_vep_expression_task: BendVEPExpression

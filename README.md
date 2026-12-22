@@ -87,7 +87,7 @@ gfmbench_api_rep/
 
 ## Supported Benchmarks & Tasks
 
-GFMBench-API supports evaluation on **27 unique tasks**, grouped as:
+GFMBench-API supports evaluation on **72 unique tasks**, grouped as:
 
 ### Supervised Classification & Variant Prediction
 
@@ -110,6 +110,20 @@ GFMBench-API supports evaluation on **27 unique tasks**, grouped as:
 | C1CtcfLoopsTask                      | Binary classification of whether a pair of CTCF motif windows forms a Hi-C loop (hg19; two-sequence input). Data built locally. |
 | DeepHFTask                           | Regression of SpCas9 guide indel rates (3 nuclease variants, 23-mers). Data built locally. |
 | LindelTask                           | Regression of Cas9 NHEJ repair-outcome fractions (4 targets, 60 bp windows). Data built locally. |
+
+### Additional supervised classification suites (EvoLen benchmark set)
+
+All of these are fine-tuning tasks scored with MCC (and the other classification metrics). Genomic Benchmarks and the Nucleotide Transformer suite ship train/test splits only, so their validation set is `None`.
+
+| Task Class(es) | Task name(s) | Description |
+| --- | --- | --- |
+| GueHistone*Task (10 classes, `gue_histone_task.py`) | `gue_histone_<mark>` for H3, H3K14ac, H3K36me3, H3K4me1, H3K4me2, H3K4me3, H3K79me3, H3K9ac, H4, H4ac | GUE (EMP) histone-mark datasets, one binary task per mark. |
+| GueMouseTask | `gue_mouse` | GUE mouse transcription-factor binding, `mouse/0..4` concatenated. |
+| GuePromoter300NotataTask, GuePromoter300TataTask, GuePromoterCoreAllTask, GuePromoterCoreNotataTask, GuePromoterCoreTataTask | `gue_promoter_300_notata`, `gue_promoter_300_tata`, `gue_promoter_core_all`, `gue_promoter_core_notata`, `gue_promoter_core_tata` | Remaining GUE promoter variants (300 bp and 70 bp core). |
+| Gb*Task (9 classes, `genomic_benchmarks_tasks.py`) | `gb_drosophila_enhancers_stark`, `gb_dummy_mouse_enhancers_ensembl`, `gb_human_enhancers_cohn`, `gb_human_enhancers_ensembl`, `gb_human_ensembl_regulatory` (3 classes), `gb_human_nontata_promoters`, `gb_human_ocr_ensembl`, `gb_demo_coding_vs_intergenomic_seqs`, `gb_demo_human_or_worm` | Genomic Benchmarks (Grešová et al., 2023). |
+| Nt*Task (18 classes, `nt_benchmark_tasks.py`) | `nt_histone_<mark>` (10), `nt_enhancers`, `nt_enhancers_types` (3 classes), `nt_promoter_all/no_tata/tata`, `nt_splice_sites_acceptors/donors/all` (`all` has 3 classes) | Nucleotide Transformer downstream suite, revised version (Dalla-Torre et al., 2025). |
+| CcreScreenTask | `ccre_screen_classification` | 8-class ENCODE SCREEN cCRE classification (EvoLen authors' release). |
+| SnatacBrainCrossSpeciesTask | `snatac_brain_cross_species` | 4-class brain cell-type cCRE classification; trained on human, tested on mouse (EvoLen authors' release). |
 
 The five S-015 tasks (C5, C6, C1, DeepHF, Lindel) have no public one-file download: build them with
 `gfmbench_data/s015_data_prep/run_all.sh` and place each resulting npz at
@@ -297,6 +311,27 @@ On top of that, `usage_examples/run_benchmark.py` uses the same caching utility 
 When omitted, `--cache_size` is unlimited (a warning is logged at startup). When a cap is reached, existing entries are still served but new entries are not stored until the cache is cleared. Pass `--cache_size 0` to disable all caching.
 
 ---
+
+### EvoLen-protocol runner (`usage_examples/run_benchmark_evolen_like.py`)
+
+Runs the EvoLen downstream suite (arXiv:2604.08698) with its fine-tuning recipe: full fine-tuning, per-task
+lr / weight decay / warmup ratio / epochs, batch 128, seed 42, AdamW with a linear warmup-decay schedule,
+gradient clipping 1.0, per-task fp16, and test evaluation of the epoch with the best validation macro-F1. The
+per-task settings come from the authors' public manifest (`usage_examples/evolen_like/evolen_hparams.json`,
+sets `base-100k`, `evolen-100k`, `base-200k`, `evolen-200k`). The model is built per task with the manifest's
+token `max_length`. Test MCC is reported per task, and Table-1 style group means (MCC x 100) are written to
+`<csv_path>.groups.csv`.
+
+```bash
+python usage_examples/run_benchmark_evolen_like.py --model_class my_pkg.my_adapter:MyBertAdapter \
+  --hparam_set evolen-100k --root_data_dir_path /data --csv_path out/evolen_like.csv
+```
+
+Known differences from the paper's setup: the data splits are GFMBench-api's own (Genomic Benchmarks and NT
+have no validation set here, so those tasks evaluate the last epoch), `gue_mouse` and `gue_transcription_factor`
+merge several EvoLen tasks (median settings are used and their groups are flagged approximate), and the
+pretrained model and tokenizer need an adapter implementing the usual model interface plus
+`_sequence_to_representative`.
 
 ## Data Preparation
 
