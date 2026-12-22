@@ -141,6 +141,7 @@ NaN labels (DeepHF) are ignored by the regression metrics.
 | BendVEPDisease                       | Zero-shot prediction of disease effects for non-coding variants. |
 | SonglabClinvarTask                | Zero-shot pathogenicity prediction for ClinVar SNVs using likelihood-based scoring. |
 | BRCA1Task                         | Zero-shot prediction of functional impact for BRCA1 variants (LOF, intermediate, functional). |
+| OpenSpliceTransversionTask        | Zero-shot within-position ranking of the three substitutions by measured splicing effect (\|ΔPSI\|) via 1−cos(E_ref, E_alt); top-1, pairwise, transversion-pair accuracy and within-exon Spearman with gene-bootstrap CIs and a substitution-identity baseline. Data supplied locally (see module docstring). |
 | TraitGymComplexTask               | Zero-shot prediction of complex trait-associated variants. |
 | TraitGymMendelianTask             | Zero-shot prediction of Mendelian disease-associated variants. |
 | LrbVariantEffectPathogenicOmimTask   | Zero-shot prediction of pathogenic variants associated with Mendelian diseases. |

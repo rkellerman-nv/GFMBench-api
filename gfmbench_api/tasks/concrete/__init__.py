@@ -65,5 +65,6 @@ ClinVar / other zero-shot:
 - clinvar_indel_task: IndelClinvarTask
 - songlab_clinvar_task: SonglabClinvarTask
 - brca1_task: BRCA1Task
+- opensplice_transversion_task: OpenSpliceTransversionTask (within-position splicing-effect ranking)
 - loleve_causal_eqtl_task: LoleveCausalEqtlTask
 """

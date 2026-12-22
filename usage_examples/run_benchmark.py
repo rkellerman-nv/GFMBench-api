@@ -80,6 +80,7 @@ from gfmbench_api.tasks.concrete.ccre_screen_task import CcreScreenTask
 from gfmbench_api.tasks.concrete.snatac_brain_cross_species_task import SnatacBrainCrossSpeciesTask
 from usage_examples.trainers import GFMFinetuner
 from gfmbench_api.tasks.concrete.brca1_task import BRCA1Task
+from gfmbench_api.tasks.concrete.opensplice_transversion_task import OpenSpliceTransversionTask
 from gfmbench_api.tasks.concrete.clinvar_vepeval_task import VepevalClinvarTask
 from gfmbench_api.tasks.concrete.clinvar_indel_task import IndelClinvarTask
 from gfmbench_api.tasks.concrete.loleve_causal_eqtl_task import LoleveCausalEqtlTask
@@ -88,6 +89,7 @@ from gfmbench_api.tasks.concrete.unsupervised_registry import make_unsupervised
 TASK_REGISTRY: dict[str, type] = {
     "vepeval_clinvar":                    VepevalClinvarTask,
     "brca1":                              BRCA1Task,
+    "opensplice_transversion":            OpenSpliceTransversionTask,
     "clinvar_indel":                      IndelClinvarTask,
     "loleve_causal_eqtl":                LoleveCausalEqtlTask,
     "lrb_variant_effect_causal_eqtl":    LRBCausalEqtlTask,
