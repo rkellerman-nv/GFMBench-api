@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# This module does not embed third-party data download URLs.
 """Zero-shot within-position ranking of splicing-disruptive substitutions (OpenSplice-style saturation data).
 
 For each position with three measured alternative alleles the model scores every alt as
@@ -27,17 +26,19 @@ the same on positions away from the canonical splice sites; a model-free, gene-h
 baseline; and the transversion-pair accuracy split into "reversal" pairs (the identity prior picks the wrong alt)
 and "consistent" pairs. Experimentally indistinguishable comparisons are excluded using a predefined threshold.
 
-Data (not downloaded here): ``<root>/opensplice_transversion/opensplice.parquet`` (or ``.csv``) with one row per
-variant:
+Data: downloaded automatically on first use (``gfmbench_api/utils/opensplice_data.py``): Supplementary Table 4 of the
+OpenSplice preprint, reduced to its substitutions and checked against hg38 (``<root>/reference_genome/hg38.fa``,
+fetched if missing); the sequence windows are cut from hg38. The prepared table is
+``<root>/opensplice_transversion/opensplice.parquet`` (or ``.csv``, used as is) with one row per variant:
 
   gene, exon_id        grouping keys (exon_id unique across genes)
   pos                  position (integer, unique within an exon)
-  ref, alt             single bases, in the orientation of the sequence supplied (transcript sense)
+  ref, alt             single bases, in the orientation of the sequence supplied (hg38 forward strand for the automatic build)
   delta_psi            measured change in exon inclusion (signed; |.| is used)
   delta_psi_se         optional standard error of delta_psi (else only ``min_delta`` is applied)
-  dist_to_splice_site  optional distance in nt from the position to the nearest exon boundary
+  dist_to_splice_site  optional distance in nt from the position to the nearest splice-site window (0 inside)
   ref_seq, var_offset  reference sequence around the variant and the 0-based index of the variant in it
-                       (alternatively ``chrom`` + 1-based ``pos`` with ``genome.fa`` beside the table, forward strand)
+                       (alternatively ``chrom`` + 1-based hg38 ``pos``, forward strand: what the automatic build produces)
 
 Positions that do not have exactly the three alts are dropped. ``task_config`` keys (besides the base ones):
 ``min_delta`` (0.05), ``z`` (2.0), ``min_exon_variants`` (30), ``canonical_margin`` (3), ``n_boot`` (200),
@@ -52,6 +53,7 @@ import pandas as pd
 
 from gfmbench_api.tasks.base.base_gfm_zero_shot_task import BaseGFMZeroShotTask
 from gfmbench_api.utils import splice_ranking as sr
+from gfmbench_api.utils.opensplice_data import ensure_opensplice_table
 
 DUMP_DIR_ENV = "GFMBENCH_DUMP_DIR"
 DUMP_TAG_ENV = "GFMBENCH_DUMP_TAG"
@@ -93,25 +95,26 @@ class OpenSpliceTransversionTask(BaseGFMZeroShotTask):
     # ---- data ----
     def _load_rows(self) -> pd.DataFrame:
         data_dir = os.path.join(self.root_data_dir_path, self._get_task_data_dir_name())
-        for name, reader in (("opensplice.parquet", pd.read_parquet), ("opensplice.csv", pd.read_csv)):
+        readers = (("opensplice.parquet", pd.read_parquet), ("opensplice.csv", pd.read_csv))
+        if not any(os.path.exists(os.path.join(data_dir, name)) for name, _ in readers):
+            ensure_opensplice_table(data_dir, self._genome_path())
+        for name, reader in readers:
             path = os.path.join(data_dir, name)
             if os.path.exists(path):
                 df = reader(path)
                 break
-        else:
-            raise FileNotFoundError(
-                f"No opensplice.parquet / opensplice.csv in {data_dir}; see the module docstring of "
-                f"{type(self).__module__} for the expected schema."
-            )
         missing = [c for c in _REQUIRED if c not in df.columns]
         if missing:
             raise ValueError(f"opensplice table lacks columns {missing}")
         if "ref_seq" not in df.columns and not {"chrom"} <= set(df.columns):
-            raise ValueError("opensplice table needs either ref_seq + var_offset or chrom (+ genome.fa)")
+            raise ValueError("opensplice table needs either ref_seq + var_offset or chrom (hg38 windows)")
         df = df.copy()
         df["ref"], df["alt"] = df["ref"].str.upper(), df["alt"].str.upper()
         df = df[df["ref"].isin(list("ACGT")) & df["alt"].isin(list("ACGT")) & (df["ref"] != df["alt"])]
         return df[np.isfinite(df["delta_psi"].astype(float))]
+
+    def _genome_path(self) -> str:
+        return os.path.join(self.root_data_dir_path, "reference_genome", "hg38.fa")
 
     def _windows(self, df: pd.DataFrame):
         """Yield per row (ref_window, alt_window); raises when the stated ref base disagrees with the sequence."""
@@ -119,7 +122,7 @@ class OpenSpliceTransversionTask(BaseGFMZeroShotTask):
         genome = None
         if "ref_seq" not in df.columns:
             from pyfaidx import Fasta
-            genome = Fasta(os.path.join(self.root_data_dir_path, self._get_task_data_dir_name(), "genome.fa"))
+            genome = Fasta(self._genome_path())
         for row in df.itertuples(index=False):
             if genome is None:
                 window, idx = _crop(str(row.ref_seq).upper(), int(row.var_offset), length)
